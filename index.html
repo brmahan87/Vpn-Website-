@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon VPN | خرید </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap');
+        
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(25px);
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at center, #0a85ab, #032a36, #000000);
+            background-attachment: fixed;
+            color: #fFf;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .page { display: none; opacity: 0; }
+        .page.active { display: flex; flex-direction: column; animation: fadeIn 0.5s ease forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-text {
+            background: linear-gradient(to right, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* دکمه ژله‌ای شیشه‌ای */
+        .btn-jelly {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-jelly:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-jelly:active {
+            transform: scale(0.95);
+        }
+
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .submenu.active { max-height: 150px; }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- هدر -->
+    <nav class="fixed w-full z-50 top-6 px-4">
+        <div class="max-w-5xl mx-auto glass-panel rounded-2xl px-6 py-3 flex justify-between items-center border-white/5">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black logo-text uppercase">Moon vpn</span>
+            </div>
+            <button onclick="toggleMenu()" class="w-10 h-10 flex items-center justify-center text-blue-400 text-xl hover:scale-110 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- منوی همبرگری -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-72 z-[60] glass-panel rounded-none border-y-0 border-r-0 border-l border-white/10 p-8 flex flex-col translate-x-full">
+        <div class="flex justify-between items-center mb-10">
+            <span class="font-bold text-blue-400">Moon VPN</span>
+            <button onclick="toggleMenu()" class="text-xl opacity-50"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="flex flex-col gap-5 text-right">
+            <a href="#" onclick="showPage('home')" class="py-2 border-b border-white/5 hover:text-blue-400">خانه</a>
+            <a href="#" class="py-2 border-b border-white/5 opacity-50">سفارشات من</a>
+            <div>
+                <button onclick="toggleSubmenu()" class="w-full flex justify-between items-center py-2 border-b border-white/5 hover:text-blue-400">
+                    <span>ارتباط با ما</span>
+                    <i class="fas fa-chevron-left text-xs transition-transform" id="sub-arrow"></i>
+                </button>
+                <div id="contact-submenu" class="submenu flex flex-col pr-4 gap-3 mt-3">
+                    <a href="tel:09023205265" class="text-RED-400 text-sm"><i class="fas fa-phone-alt ml-2"></i> تماس با ما </a>
+                    <a href="https://wa.me/989023205265" class="text-green-400 text-sm"><i class="fab fa-whatsapp ml-2"></i> پیام در واتساپ </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه خانه -->
+    <main id="home-page" class="page active flex-1 justify-center items-center">
+        <div class="text-center px-4 flex flex-col items-center gap-4">
+            <h1 class="text-6xl font-black mb-2 logo-text"></h1>
+            <p class="text-gray-400 mb-8 max-w-md">تجربه اینترنت بدون مرز با پرسرعت‌ترین سرورهای اختصاصی</p>
+            
+            <button onclick="showPage('pricing')" class="w-64 py-5 rounded-2xl bg-blue-600 text-white font-bold text-lg shadow-xl hover:bg-blue-500 transition-all">مشاهده پلن‌ها</button>
+            
+            <button onclick="showPage('custom')" class="w-64 py-5 rounded-2xl btn-jelly text-white font-bold text-lg">
+                <i class="fas fa-magic ml-2 text-blue-400"></i>
+                پلن دلخواه خودتو بساز
+            </button>
+        </div>
+    </main>
+
+    <!-- صفحه پلن‌های آماده -->
+    <main id="pricing-page" class="page pt-32 pb-12 px-4 flex-1">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">انتخاب پلن هوشمند</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ۳۰ روزه -->
+                <div class="glass-panel p-8 rounded-[35px] flex flex-col border-white/5">
+                    <div class="text-right flex-grow mb-6">
+                        <span class="text-blue-400 text-[10px] bg-blue-400/10 px-3 py-1 rounded-full uppercase">عادی</span>
+                        <h3 class="text-4xl font-black mt-4">پلن ۳۰ روزه</h3>
+                        <div class="text-2xl font-bold my-4">۱۹۸,۰۰۰ تومان</div>
+                        <ul class="text-sm space-y-2 text-gray-400">
+                            <li><i class="fas fa-infinity ml-2"></i> نامحدود</li>
+                            <li><i class="fas fa-users ml-2"></i> ۴ کاربره</li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('۳۰ روزه', '۱۹۸,۰۰۰')" class="w-full py-4 rounded-2xl bg-green-500/20 border border-green-500/30 font-bold text-green-400 hover:bg-green-500/40 transition">خرید </button>
+                </div>
+                <!-- ۶۰ روزه -->
+                <div class="glass-panel p-8 rounded-[35px] flex flex-col border-purple-500/20 bg-purple-500/5">
+                    <div class="text-right flex-grow mb-6">
+                        <span class="text-purple-400 text-[10px] bg-purple-400/10 px-3 py-1 rounded-full uppercase">به صرفه</span>
+                        <h3 class="text-4xl font-black mt-4">پلن ۶۰ روزه</h3>
+                        <div class="text-2xl font-bold my-4">۳۲۹,۰۰۰ تومان</div>
+                        <ul class="text-sm space-y-2 text-gray-400">
+                            <li><i class="fas fa-infinity ml-2"></i> نامحدود</li>
+                            <li><i class="fas fa-users ml-2"></i> ۴ کاربره</li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('۶۰ روزه', '۳۲۹,۰۰۰')" class="w-full py-4 rounded-2xl bg-green-500/20 border border-green-500/30 font-bold text-green-400 hover:bg-green-500/40 transition">خرید </button>
+                </div>
+                <!-- ۹۰ روزه -->
+                <div class="glass-panel p-8 rounded-[35px] flex flex-col border-yellow-500/20 bg-yellow-500/5">
+                    <div class="text-right flex-grow mb-6">
+                        <span class="text-yellow-400 text-[10px] bg-yellow-400/10 px-3 py-1 rounded-full uppercase">پرو</span>
+                        <h3 class="text-4xl font-black mt-4">پلن ۹۰ روزه</h3>
+                        <div class="text-2xl font-bold my-4">۴۹۸,۰۰۰ تومان</div>
+                        <ul class="text-sm space-y-2 text-gray-400">
+                            <li><i class="fas fa-infinity ml-2"></i> نامحدود</li>
+                            <li><i class="fas fa-users ml-2"></i> ۴ کاربره</li>
+                        </ul>
+                    </div>
+                    <button onclick="openPaymentModal('۹۰ روزه', '۴۹۸,۰۰۰')" class="w-full py-4 rounded-2xl bg-green-500/20 border border-green-500/30 font-bold text-green-400 hover:bg-green-500/40 transition">خرید </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- صفحه پلن دلخواه -->
+    <main id="custom-page" class="page pt-32 pb-12 px-4 flex-1 items-center">
+        <div class="max-w-md w-full glass-panel p-8 rounded-[40px] border-blue-500/20 shadow-2xl shadow-blue-500/5">
+            <h2 class="text-2xl font-black text-center mb-2">ساخت پلن اختصاصی</h2>
+            <p class="text-center text-gray-400 text-xs mb-8">قیمت هر گیگ: ۳,۰۰۰ تومان | قیمت هر روز: ۱,۰۰۰ تومان</p>
+            
+            <div class="space-y-6">
+                <!-- ورودی حجم -->
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2 mr-2">حجم مورد نیاز (گیگابایت)</label>
+                    <div class="relative">
+                        <input type="number" id="input-gb" value="" min="1" oninput="calculateCustomPrice()" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-xl font-bold focus:outline-none focus:border-blue-500 transition text-center">
+                        <span class="absolute left-6 top-1/2 -translate-y-1/2 text-gray-500">GB</span>
+                    </div>
+                </div>
+
+                <!-- ورودی زمان -->
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2 mr-2">مدت زمان اعتبار (روز)</label>
+                    <div class="relative">
+                        <input type="number" id="input-days" value="" min="1" oninput="calculateCustomPrice()" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-xl font-bold focus:outline-none focus:border-blue-500 transition text-center">
+                        <span class="absolute left-6 top-1/2 -translate-y-1/2 text-gray-500">روز</span>
+                    </div>
+                </div>
+
+                <!-- نمایش قیمت -->
+                <div class="py-6 border-y border-white/5 flex justify-between items-center px-2">
+                    <span class="text-gray-400">مبلغ نهایی:</span>
+                    <div class="text-2xl font-black text-blue-400">
+                        <span id="custom-total-price">۶۰,۰۰۰</span>
+                        <span class="text-xs mr-1">تومان</span>
+                    </div>
+                </div>
+
+                <button onclick="handleCustomPurchase()" class="w-full py-5 rounded-2xl btn-jelly text-white font-bold text-lg border-blue-500/30 bg-blue-500/10">
+                    خرید این پلن
+                </button>
+                
+                <button onclick="showPage('home')" class="w-full text-center text-gray-500 text-sm hover:text-white transition">بازگشت به خانه</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- پنجره انتخاب روش پرداخت -->
+    <div id="pay-modal" class="modal-overlay">
+        <div class="glass-panel w-full max-w-sm p-8 rounded-[40px] text-center">
+            <h3 class="text-xl font-bold mb-8">انتخاب روش پرداخت</h3>
+            <div class="flex flex-col gap-4">
+                <button onclick="openCardModal()" class="w-full py-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center justify-center gap-3">
+                    <i class="fas fa-credit-card text-blue-400"></i> کارت به کارت
+                </button>
+                <button class="w-full py-5 rounded-2xl bg-white/5 border border-white/10 opacity-60 cursor-not-allowed flex items-center justify-center gap-3">
+                    <i class="fas fa-university"></i> درگاه پرداخت (بزودی)
+                </button>
+            </div>
+            <button onclick="closeModals()" class="mt-8 text-sm text-gray-500 hover:text-white">انصراف</button>
+        </div>
+    </div>
+
+    <!-- پنجره جزئیات کارت به کارت -->
+    <div id="card-modal" class="modal-overlay">
+        <div class="glass-panel w-full max-w-md p-8 rounded-[40px] text-right">
+            <h3 class="text-xl font-bold mb-6 text-center text-blue-400">جزئیات واریز</h3>
+            <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                لطفاً مبلغ <span id="modal-price" class="text-white font-bold"></span> تومان برای سرویس نامحدود <span id="modal-plan" class="text-white font-bold"></span> به شماره کارت زیر واریز کرده و رسید آن را از بخش ارتباط با ما در واتساپ برای ما ارسال کنید.
+                
+                سفارش شما ۱ الی ۳ ساعت انجام میشود
+            </p>
+            
+            <div class="bg-black/30 p-5 rounded-2xl border border-white/10 mb-6 text-center">
+                <div class="text-xs text-gray-500 mb-2">شماره کارت مقصد:</div>
+                <div class="text-xl font-bold tracking-[4px] text-white">6219861868643254</div>
+            </div>
+
+            <button onclick="copyCardNumber()" class="w-full py-4 rounded-2xl bg-blue-600 text-white font-bold flex items-center justify-center gap-3 hover:bg-blue-500 transition">
+                <i class="fas fa-copy"></i> کپی شماره کارت
+            </button>
+            
+            <button onclick="closeModals()" class="w-full mt-4 py-2 text-sm text-center text-gray-500">بازگشت</button>
+        </div>
+    </div>
+
+    <!-- اعلان کپی شدن -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 glass-panel px-6 py-3 rounded-full text-sm text-green-400 opacity-0 transition-opacity pointer-events-none z-[200]">
+        شماره کارت کپی شد
+    </div>
+
+    <script>
+        let selectedPlan = "";
+        let selectedPrice = "";
+
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('translate-x-full');
+        }
+
+        function toggleSubmenu() {
+            document.getElementById('contact-submenu').classList.toggle('active');
+            document.getElementById('sub-arrow').classList.toggle('-rotate-90');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId + '-page').classList.add('active');
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+            window.scrollTo(0,0);
+            
+            if(pageId === 'custom') calculateCustomPrice();
+        }
+
+        // محاسبات قیمت پلن دلخواه
+        function calculateCustomPrice() {
+            const gb = parseInt(document.getElementById('input-gb').value) || 0;
+            const days = parseInt(document.getElementById('input-days').value) || 0;
+            
+            const total = (gb * 3000) + (days * 1000);
+            document.getElementById('custom-total-price').innerText = total.toLocaleString();
+            return total;
+        }
+
+        function handleCustomPurchase() {
+            const gb = document.getElementById('input-gb').value;
+            const days = document.getElementById('input-days').value;
+            const price = calculateCustomPrice();
+            
+            openPaymentModal(`پلن دلخواه (${gb} گیگ / ${days} روز)`, price.toLocaleString());
+        }
+
+        function openPaymentModal(plan, price) {
+            selectedPlan = plan;
+            selectedPrice = price;
+            document.getElementById('pay-modal').classList.add('active');
+        }
+
+        function openCardModal() {
+            document.getElementById('pay-modal').classList.remove('active');
+            document.getElementById('modal-plan').innerText = selectedPlan;
+            document.getElementById('modal-price').innerText = selectedPrice;
+            document.getElementById('card-modal').classList.add('active');
+        }
+
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+        }
+
+        function copyCardNumber() {
+            const cardNumber = "6219861868643254";
+            const tempInput = document.createElement("input");
+            tempInput.value = cardNumber;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            const toast = document.getElementById('toast');
+            toast.style.opacity = "1";
+            setTimeout(() => toast.style.opacity = "0", 2000);
+        }
+    </script>
+</body>
+</html>
